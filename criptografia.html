@@ -1,0 +1,389 @@
+<!DOCTYPE HTML>
+<html lang="pt-BR" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>É o fim da criptografia NÃO… - Tecnologia e Classe</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Roteiros dos vídeos do canal Tecnologia e Classe.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/notification.css">
+        <link rel="stylesheet" href="mdbook-og-cards/styles/og-cards.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <aside id="site-notification" class="site-notification" role="status" aria-live="polite" aria-atomic="true" hidden>
+                    <div class="site-notification__inner">
+                        <span class="site-notification__label" data-notification-label></span>
+                        <p class="site-notification__message" data-notification-message></p>
+                        <a class="site-notification__link" data-notification-link hidden></a>
+                        <button class="site-notification__dismiss" data-notification-dismiss type="button" aria-label="Fechar aviso" hidden>x</button>
+                    </div>
+                </aside>
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Tecnologia e Classe</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/Soberana-TV/tecnologiaeclasse/tree/main" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="É-o-fim-da-criptografia-nÃo"><a class="header" href="#É-o-fim-da-criptografia-nÃo">É o fim da criptografia? NÃO…</a></h1>
+<p>mas, por quê estamos falando disso agora?</p>
+<p><strong>Veja também no canal:</strong></p>
+<iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/StmAU0MxL-4"></iframe>
+<ul>
+<li>Muito foda ser um canal que tenta explicar esse tipo de assunto de tecnologia para um público leigo, porque aí eu tenho que entender e tentar explicar esse tipo de coisa:</li>
+</ul>
+<p><a class="og-card" href="https://scottaaronson.blog/?p=10379" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://s0.wp.com/_si/?t=eyJpbWciOiJodHRwczpcL1wvc2NvdHRhYXJvbnNvbi5ibG9nXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDIxXC8xMFwvY3JvcHBlZC1KYWNrZXQuZ2lmIiwidHh0IjoiU2h0ZXRsLU9wdGltaXplZCIsInRlbXBsYXRlIjoiZWRnZSIsImZvbnQiOiIiLCJibG9nX2lkIjoxMjk1MjA1ODB9.siOtN7gHw4tefA_rZickBw4GfI6tPxGgOQ1AXr2ZoOQMQ" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">HOLY SHIT HOLY SHIT HOLY SHIT HOLY SHIT</strong><span class="og-card-description">I feel like my previous posts (and post titles), and podcasts, and talks, have failed to do full justice to the magnitude of what’s now happening, so I’m trying again. Last night, we ha…</span><small class="og-card-source">Shtetl-Optimized</small></span></a></p>
+<blockquote>
+<p>“Tenho quase certeza, com base em várias fontes confiáveis, de que os laboratórios de IA têm em mãos, neste momento, uma ou mais revelações bombásticas nessa área”, acrescentou ele, antes de fazer uma ressalva: “Preocupa-me que a descrição exata do que foi feito possa ter sido distorcida, como numa brincadeira de ‘telefone sem fio’.”</p>
+</blockquote>
+<ul>
+<li>
+<p>O Scott é um especialista respeitado da área de criptografia (eu já trouxe ele em alguns roteiros sobre o assunto no passo) e já vem escrevendo sobre a relação entre provas matemáticas e a quebra da proteção que a criptografia nos dá.</p>
+<ul>
+<li>Então essa postagem causou uma baguncinha na área</li>
+</ul>
+</li>
+<li>
+<p><strong>Aparentemente</strong> o que estava sendo referido era isso aqui, um avanço que potencialmente quebra a criptografia pós quântica… sim nós vamos explicar isso:</p>
+</li>
+</ul>
+<p><a class="og-card" href="https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-says-it-found-theoretical-way-to-crack-encryption-that-protects-internet/articleshow/136311687.cms" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-193582,resizemode-75,msid-136311687/tech/artificial-intelligence/anthropic-says-it-found-theoretical-way-to-crack-encryption-that-protects-internet.jpg" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Anthropic: Anthropic says it found theoretical way to crack encryption that protects internet - The Economic Times</strong><span class="og-card-description">The findings cannot currently be exploited to carry out practical attacks, but researchers are looking to strengthen defences in anticipation of the development of more advanced quantum computing.</span><small class="og-card-source">The Economic Times</small></span></a></p>
+<ul>
+<li>Porém a última <strong>BREAKING NEWS</strong> é esse anúncio de uma coalisão de big tech e governo dos EUA mandando todo mundo usar criptografia mais moderna, num tom extremamente assustador:</li>
+</ul>
+<blockquote>
+<p>A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle:</p>
+<p>We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.</p>
+</blockquote>
+<p><a class="og-card" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener noreferrer"><span class="og-card-body"><strong class="og-card-title">Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities | CISA</strong><small class="og-card-source">Cybersecurity and Infrastructure Security Agency CISA</small></span></a></p>
+<ul>
+<li>E o CEO da Cloudflare (que manja muito de quebrar a internet) mandou essa aqui:</li>
+</ul>
+<p><img src="./criptografia/1.png" alt="image.png" /></p>
+<ul>
+<li>
+<p>Será que é real? É exagero? É marketing? É manipulação do mercado?</p>
+<ul>
+<li>Esse nível de postagem vaga deixa profissionais de TI malucos… o que a gente precisa fazer?</li>
+<li>Estamos lidando com uma nova atualização de rotina e uma dor de cabeça por alguns meses OU com o colapso social?</li>
+</ul>
+</li>
+<li>
+<p>Então vamos tentar explicar como chegamos até aqui, qual a relação entre as novas descobertas matemáticas e a criptografia que usamos no dia a dia…</p>
+</li>
+<li>
+<p>Nos últimos meses os laboratórios de IA descobriram uma maneira muito conveniente que os seus modelos conseguem criar provas de matemática teórica, principalmente fazendo uso de uma linguagem chamada Lean (criada por um BR btw)</p>
+</li>
+</ul>
+<p><a class="og-card" href="https://pt.wikipedia.org/wiki/Lean_(linguagem_de_programa%C3%A7%C3%A3o)" target="_blank" rel="noopener noreferrer"><span class="og-card-body"><strong class="og-card-title">Lean (linguagem de programação) – Wikipédia, a enciclopédia livre</strong><small class="og-card-source">pt.wikipedia.org</small></span></a></p>
+<ul>
+<li>Essa linguagem permite que se expressem provas matemáticas de uma maneira que é “compilável” como um programa de computador. Se for possível expressar em Lean ele vai rodar e dizer: “verdade” ou “falso”.
+<ul>
+<li>Além de ser uma maneira extremamente elegante de documentar provas matemáticas isso permite que nós usemos LLMs, geradores de texto não determinístico, para manipular texto e estruturar provas</li>
+<li>Se o Lean rodar, a prova tá pronta*</li>
+</ul>
+</li>
+</ul>
+<p>*: na realidade isso aqui é uma parte extremamente contenciosa da coisa, vou deixar um vídeo aqui explicando esse problema</p>
+<iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/yUoezeDBhD0"></iframe>
+<ul>
+<li>Eu não vou também entrar na discussão mais específica sobre o propósito da matemática teórica e a moda caralha que essas provas estão sendo liberadas para os matemáticos entenderem e pro público lidar.</li>
+</ul>
+<p><a class="og-card" href="https://www.wired.com/story/ai-solved-maths-most-famous-problem/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://media.wired.com/photos/6b04a99395eb5d98cc1eb23a/191:100/w_1280,c_limit/112326-Riemann-hypothesis-ai.jpg" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">AI Solved Math’s Most Famous Problem. Now Humans Are Struggling to Understand It</strong><span class="og-card-description">It will take mathematicians months to understand the “alien” 17-million-line solution an Anthropic researcher produced for the Riemann hypothesis.</span><small class="og-card-source">WIRED</small></span></a></p>
+<blockquote>
+<p>Levent Alpöge publicou, na linguagem de programação Lean, uma demonstração da hipótese de Riemann — um problema com 167 anos de existência — que ele elaborou com a ajuda de Claude. Embora se presuma amplamente que a conjectura, que descreve a distribuição dos números primos, seja verdadeira, muitos matemáticos tentaram, sem sucesso, comprová-la de forma definitiva; o problema tornou-se, por assim dizer, o "Santo Graal" da teoria dos números.</p>
+</blockquote>
+<ul>
+<li>Não dá pra deixar de fazer o paralelo com a famosa cena do ‘Guia do Mochileiro das Galáxias’: a prova tá aí e tá certa, mas como a gente chegou nela eu sei lá.</li>
+</ul>
+<p><img src="./criptografia/2.png" alt="image (3).png" /></p>
+<ul>
+<li>Outra prova importantíssima que saiu esses dias foi VP ≠ VNP:</li>
+</ul>
+<p><a class="og-card" href="https://blog.computationalcomplexity.org/2026/11/vp-vnp.html" target="_blank" rel="noopener noreferrer"><span class="og-card-body"><strong class="og-card-title">VP ≠ VNP</strong><span class="og-card-description">You'd think we could have a quiet Thanksgiving week but Anthropic dropped  a Lean-verified proof  of VP ≠ VNP. This is, for now, the most im...</span><small class="og-card-source">blog.computationalcomplexity.org</small></span></a></p>
+<ul>
+<li>
+<p>Pelo que eu entendi é um resultado “análogo” na álgebra da mais famosa pergunta da Ciência da Computação que é o P vs NP. Eu não vou me propor a dizer que entendo ou conseguiria explicar isso, mas temos um espectro de especialistas com opiniões sobre a <strong>possibilidade</strong> de vermos uma prova do P vs NP na nossa vida.</p>
+</li>
+<li>
+<p>Por que esse é o problema mais importante? Basicamente ele faz a pergunta:</p>
+<ul>
+<li>Se um problema é <strong>verificável</strong> em tempo polinomial ele também é <strong>solucionável</strong> em tempo polinomial?</li>
+<li>“Dado os números primos x e y ; eles são fatores de z” → 13 e 11 ; 143 / 13 = 11 → factível em tempo polinomial</li>
+<li>“Dado z encontre os fatores primos x e y” → encontre os fatores primos de 143 → soluções em tempo exponencial</li>
+</ul>
+</li>
+<li>
+<p>Com o uso de ferramentas de IA que basicamente estão fazendo força bruta de todas as provas matemáticas e com o lançamento de centenas de artigos com pequenos resultados que a gente não necessariamente entende… alguns pesquisadores estão meio preocupados:</p>
+<ul>
+<li>Aonde estão os nossos resultados de criptografia?</li>
+<li>Será que eles sabem de alguma coisa que nós não sabemos?</li>
+<li>Esses SUPOSTOS resultados escondidos já representam a quebra da criptografia ou eles podem ser um passo para chegarmos lá?</li>
+</ul>
+</li>
+</ul>
+<h3 id="tentando-explicar-criptografia-vs-computadores-quânticos-em-alguns-minutos"><a class="header" href="#tentando-explicar-criptografia-vs-computadores-quânticos-em-alguns-minutos">Tentando explicar criptografia VS computadores quânticos em alguns minutos</a></h3>
+<ul>
+<li>
+<p>O preceito mais básico da criptografia é que nós vamos embaralhar alguma informação de uma maneira previsível e determinística, porém deve ser rápido desembaralhar ela para quem fez o processo original e impraticável para um terceiro que não tem acesso ao segredo</p>
+</li>
+<li>
+<p>É o velho esquema do Bob ↔ Alice com a Eve tentando escutar no meio</p>
+</li>
+<li>
+<p>Os algoritmos de criptografia precisam de ‘primitivas’ matemáticas que tem essa característica de ser fácil de resolver para quem tem o segredo e impraticável para quem não tem, algumas delas são:</p>
+<ul>
+<li>Números primos muito grandes</li>
+<li>Curvas Elípticas</li>
+<li>Sistemas de reticulados</li>
+</ul>
+</li>
+<li>
+<p>Acontece que para um computador quântico (teórico) já existe (em teoria) um algoritmo que poderia fazer a fatoração de números primos ou quebrar as curvas elípticas em tempo praticável:</p>
+</li>
+</ul>
+<p><a class="og-card" href="https://pt.wikipedia.org/wiki/Algoritmo_de_Shor" target="_blank" rel="noopener noreferrer"><span class="og-card-body"><strong class="og-card-title">Algoritmo de Shor – Wikipédia, a enciclopédia livre</strong><small class="og-card-source">pt.wikipedia.org</small></span></a></p>
+<ul>
+<li>
+<p>Por isso existe a movimentação há alguns anos de mover todos nossos padrões de criptografia para algoritmos “pós quânticos”</p>
+<ul>
+<li>Algoritmos que mesmo um computador quântico não consegue fazer em tempo hábil</li>
+<li>O paper que a Anthropic fez um auê todo foi um método, para num computador quântico, quebrar uma criptografia pós quântica (não de maneira prática)</li>
+</ul>
+</li>
+<li>
+<p>Mesmo que não exista hoje e nos próximos anos computadores quânticos, pode-se fazer uma estratégia de “guardar tudo agora e decriptar depois”</p>
+</li>
+<li>
+<p>Entendem por que é complicado? É um assunto complexo até para os próprios especialistas e quem está de fora e disser que está 100% está mentindo</p>
+</li>
+</ul>
+<h3 id="conclusão-hype-vs-pânico-vs-psicose-de-ia-vs-negacionismo-de-ia"><a class="header" href="#conclusão-hype-vs-pânico-vs-psicose-de-ia-vs-negacionismo-de-ia">Conclusão: Hype VS Pânico VS Psicose de IA VS negacionismo de IA</a></h3>
+<ul>
+<li>
+<p>O que dificulta a situação é que não existe uma resposta apenas e todos estamos passando por diferentes níveis dos mesmos efeitos</p>
+</li>
+<li>
+<p>Provavelmente partes desse vídeo vão ser invalidadas por novas revelações, mas pelo menos eu tentei dar uma boa base pra vocês</p>
+</li>
+<li>
+<p>Fiquem de boas e não entrem em pânico, adeus e obrigado pelos likes.</p>
+</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="o_que.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="gta-6-pc.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="o_que.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="gta-6-pc.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/notification.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
