@@ -1,6 +1,7 @@
 # Tecnologia e Classe
 
 - [O que é Tecnologia e Classe?](./o_que.md)
+- [É o fim da criptografia NÃO…](criptografia.md)
 - [AS aventuras do GTA VI "paralelo" no PC](gta-6-pc.md)
 - [Princípios Básicos do Linux (pt. 1)](linux-pt1.md)
 - [Anthropic O maior IPO de todos os tempos UUUUUI](ipo-anthropic.md)
