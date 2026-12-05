@@ -201,7 +201,95 @@
 <li><a href="https://bsky.app/profile/tecnologiaeclasse.com.br">Bluesky</a></li>
 <li><a href="https://www.threads.net/@tecnologiaeclasse">Threads</a></li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="como-usar-sunshinemoonlight"><a class="header" href="#como-usar-sunshinemoonlight">Como usar SunshineMoonlight</a></h1>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="como-usar-sunshinemoonlight"><a class="header" href="#como-usar-sunshinemoonlight">Como usar Sunshine/Moonlight</a></h1>
+<ul>
+<li>Já pensou em usar o seu computador como um videogame na sua sala? Já? Como você faz? Leva ele pra sala, usa um cabo hdmi bem longo? Ou talvez use o Steam Link?</li>
+</ul>
+<p><a class="og-card" href="https://moonlight-stream.org/" target="_blank" rel="noopener noreferrer"><span class="og-card-body"><strong class="og-card-title">Moonlight Game Streaming: Play Your PC Games Remotely</strong><span class="og-card-description">Moonlight allows you to play your PC games remotely on almost any device.</span><small class="og-card-source">moonlight-stream.org</small></span></a></p>
+<ul>
+<li>
+<p>Então hoje eu quero apresentar um, na realidade dois projetos abertos que podem facilitar muito a sua vida</p>
+</li>
+<li>
+<p>Eles são: um servidor e um cliente que permitem que dispositivos como TVs, celulares, tablets e videogames façam o streaming de jogos a partir de uma máquina mais potente</p>
+</li>
+<li>
+<p>Eles também reconhecem o input de mouse, telcado e joysticks e já redirecionam ele pro computador automaticamente</p>
+</li>
+<li>
+<p>Então eu posso por exemplo ir jogar os meus jogos da Steam que estão rodando no meu PC com Linux aqui, ali na minha sala, conectando o um controle com bluetooth na minha TV</p>
+</li>
+</ul>
+<h3 id="histórico-do-projeto"><a class="header" href="#histórico-do-projeto">Histórico do projeto</a></h3>
+<ul>
+<li>O Moonlight começou como uma implementação do protocolo Geforce Now de streaming do NVIDIA Game Shield:</li>
+</ul>
+<p><a class="og-card" href="https://en.wikipedia.org/wiki/Nvidia_Shield_Portable" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/NvidiaShieldPortable.jpg/1280px-NvidiaShieldPortable.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Nvidia Shield Portable - Wikipedia</strong><small class="og-card-source">en.wikipedia.org</small></span></a></p>
+<ul>
+<li>
+<p>Em 2022 o produto foi descontinuado pela NVIDIA e o Moonlight decidiu fazer o seu próprio servidor: o Sunshine</p>
+<ul>
+<li>O Moonlight não depende do Sunshine, ele ainda funciona com dispositivos que usem o GeForce Now e também outros protocolos</li>
+</ul>
+</li>
+<li>
+<p>O projeto funciona como o Steam Link, porém totalmente aberto e com suporte a muitos tipos de dispositivos diferentes, além de suporte a servidores com placas da AMD e Intel desde que suportem a codificação HEVC necessária</p>
+</li>
+</ul>
+<h2 id="instalando-e-rodando"><a class="header" href="#instalando-e-rodando">Instalando e rodando</a></h2>
+<ul>
+<li>Primeiro o servidor (o seu computador que vai rodar os jogos)</li>
+</ul>
+<p><a class="og-card" href="https://docs.lizardbyte.dev/projects/sunshine/master/md_docs_2getting__started.html" target="_blank" rel="noopener noreferrer"><span class="og-card-body"><strong class="og-card-title">Sunshine: Getting Started</strong><small class="og-card-source">docs.lizardbyte.dev</small></span></a></p>
+<ul>
+<li>O Sunshine possui uma interface web para configuração em <a href="http://localhost:47990">http://localhost:47990</a>
+<ul>
+<li>Na primeira vez que você acessar ele pede um usuário e uma senha</li>
+<li>Aqui você gerencia os dispositivos e confighurações geras do servidor</li>
+</ul>
+</li>
+</ul>
+<p><a class="og-card" href="https://github.com/SunshineStream" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://avatars.githubusercontent.com/u/96252163?s=280&amp;v=4" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Sunshine Stream</strong><span class="og-card-description">Sunshine Stream has 7 repositories available. Follow their code on GitHub.</span><small class="og-card-source">GitHub</small></span></a></p>
+<ul>
+<li>
+<p>Agora nós vamos instalar o Moonlight em algum dispositivo onde queremos jogar nossos jogos:</p>
+<ul>
+<li>Vou fazer aqui usando o aplicativo do Moonlight para LGTV do Homebrew (você precisa ter a sua TV desbloqueada, um dia podemos fazer um vídeo sobre) <a href="https://repo.webosbrew.org/apps/com.limelight.webos/">https://repo.webosbrew.org/apps/com.limelight.webos/</a></li>
+<li>Digitamos o IP do nosso computador na rede, clicamos em conectar</li>
+<li>Aí voltamos na interface do Sunshine, clicamos em PIN</li>
+<li>Digitamos o PIN e um nome pro dispotitivo</li>
+<li>E tá funcionando…</li>
+</ul>
+</li>
+<li>
+<p>É bom lembrar que os dispositivos conectados tem acesso ao seu computador e sua tela, então coloque uma senha no seu Sunshine</p>
+</li>
+</ul>
+<h3 id="como-otimizar-a-sua-conexão"><a class="header" href="#como-otimizar-a-sua-conexão">Como otimizar a sua conexão?</a></h3>
+<ul>
+<li>O dispositivo servidor precisa ter processamento suficiente para rodar o jogo e codificar a imagem. Uma placa de vídeo não muito jurássica é suficiente para usos comuns</li>
+<li>O dispositivo cliente precisa ter processamento o suficiente para para fazer a decodificação do vídeo</li>
+<li>A rede precisa possuir uma banda suficiente para aguentar o bitrate e uma latência baixa
+<ul>
+<li>Rede cabeada no servidor é o ideal</li>
+<li>Com o servidor no ethernet e wifi 6 aqui em casa eu consigo basicamente jogar em tempo real em todos dispositivos?</li>
+</ul>
+</li>
+</ul>
+<h3 id="quais-dispositivos"><a class="header" href="#quais-dispositivos">Quais dispositivos?</a></h3>
+<ul>
+<li>TV LG: <a href="https://repo.webosbrew.org/apps/com.limelight.webos/">https://repo.webosbrew.org/apps/com.limelight.webos/</a></li>
+<li>Tablet, Celular, ‘tv box’ e caixas de streaming: <a href="https://f-droid.org/en/packages/com.limelight/">https://f-droid.org/en/packages/com.limelight/</a></li>
+<li>R36S: precisa do ArkOS para r36s <a href="https://github.com/southoz/dArkOSRE-R36">https://github.com/southoz/dArkOSRE-R36</a> e o Moonlight baixado do Portmaster <a href="https://portmaster.games/">https://portmaster.games/</a></li>
+<li>Nintendo Switch: um switch desbloqueado e <a href="https://github.com/XITRIX/Moonlight-Switch/releases">https://github.com/XITRIX/Moonlight-Switch/releases</a></li>
+</ul>
+<h3 id="dicas-aleatórias"><a class="header" href="#dicas-aleatórias">Dicas aleatórias</a></h3>
+<ul>
+<li>No Linux a dica que eu dou é usarem o sistema X11, no Wayland ainda acontecem coisas estranhas</li>
+<li>Mesmo que o jogo ou emulador não dependa da Steam eu recomendo passar o launcher por ela porque o Big Picture e o suporte para controles facilita muito a vida</li>
+<li>Se você tem múltiplas telas no computador e o dispositivo não consegue achar a correta a solução mais fácil é desativar a que você não vai usar</li>
+</ul>
+<h3 id="tá-bom-ou-querem-mais"><a class="header" href="#tá-bom-ou-querem-mais">Tá bom ou querem mais?</a></h3>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="É-o-fim-da-criptografia-nÃo"><a class="header" href="#É-o-fim-da-criptografia-nÃo">É o fim da criptografia? NÃO…</a></h1>
 <p>mas, por quê estamos falando disso agora?</p>
 <p><strong>Veja também no canal:</strong></p>
@@ -8475,7 +8563,7 @@ portuguese sobre seu pre prompt
 <ul>
 <li>IA foi usada para ler os nomes dos estudantes numa formatura e pulou 100 nomes…</li>
 </ul>
-<p><a class="og-card" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://static.cdninstagram.com/rsrc.php/v4/yD/r/R0fBIMurK8v.png" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Instagram</strong><span class="og-card-description">Create an account or log in to Instagram - Share what you're into with the people who get you.</span><small class="og-card-source">Instagram</small></span></a></p>
+<p><a class="og-card" href="https://www.instagram.com/accounts/login/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://static.cdninstagram.com/rsrc.php/v4/yD/r/R0fBIMurK8v.png" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Login • Instagram</strong><span class="og-card-description">Welcome back to Instagram. Sign in to check out what your friends, family &amp; interests have been capturing &amp; sharing around the world.</span><small class="og-card-source">Instagram</small></span></a></p>
 <h4 id="site-do-celular-para-trumpistas-é-hackeado"><a class="header" href="#site-do-celular-para-trumpistas-é-hackeado">Site do celular para Trumpistas é hackeado</a></h4>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/voxXDDq58Bk"></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/c8TwGH1B5wA "></iframe>
@@ -9672,7 +9760,7 @@ tem relação com o movimento de buscar coisas analógicas e fugir da tecnologia
 <p>Porque pode parecer só meme bobo, mas a repercussão foi tão grande que teve até teatro musical desses lixos de brainrot italiano, por exemplo. E como vocês viram isso movimenta milhões de visualizações no ecossistema YouTube, TikTok, Instagram, Kwai e etc…</p>
 </li>
 </ul>
-<p><a class="og-card" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://static.cdninstagram.com/rsrc.php/v4/yD/r/R0fBIMurK8v.png" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Instagram</strong><span class="og-card-description">Create an account or log in to Instagram - Share what you're into with the people who get you.</span><small class="og-card-source">Instagram</small></span></a></p>
+<p><a class="og-card" href="https://www.instagram.com/accounts/login/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://static.cdninstagram.com/rsrc.php/v4/yD/r/R0fBIMurK8v.png" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Login • Instagram</strong><span class="og-card-description">Welcome back to Instagram. Sign in to check out what your friends, family &amp; interests have been capturing &amp; sharing around the world.</span><small class="og-card-source">Instagram</small></span></a></p>
 <ul>
 <li>E isso significa que tem gente ganhando dinheiro com um produto da voz do Bruno, mas sem pagar nem referenciar ele de nenhuma maneira. E ao mesmo tempo essas ferramentas são usadas para criar uma alternativa ao trabalho dele
 <ul>
