@@ -1,6 +1,7 @@
 # Tecnologia e Classe
 
 - [O que é Tecnologia e Classe?](./o_que.md)
+- [Artex para invasão virou passeio](artex.md)
 - [Como usar Sunshine/Moonlight](sunshine-moonlight.md)
 - [É o fim da criptografia NÃO…](criptografia.md)
 - [AS aventuras do GTA VI "paralelo" no PC](gta-6-pc.md)
