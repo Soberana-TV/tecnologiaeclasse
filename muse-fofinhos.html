@@ -1,0 +1,373 @@
+<!DOCTYPE HTML>
+<html lang="pt-BR" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Muse, Dots e agentes fofinhos - Tecnologia e Classe</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Roteiros dos vídeos do canal Tecnologia e Classe.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/notification.css">
+        <link rel="stylesheet" href="mdbook-og-cards/styles/og-cards.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <aside id="site-notification" class="site-notification" role="status" aria-live="polite" aria-atomic="true" hidden>
+                    <div class="site-notification__inner">
+                        <span class="site-notification__label" data-notification-label></span>
+                        <p class="site-notification__message" data-notification-message></p>
+                        <a class="site-notification__link" data-notification-link hidden></a>
+                        <button class="site-notification__dismiss" data-notification-dismiss type="button" aria-label="Fechar aviso" hidden>x</button>
+                    </div>
+                </aside>
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Tecnologia e Classe</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/Soberana-TV/tecnologiaeclasse/tree/main" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="muse-dots-e-agentes-fofinhos"><a class="header" href="#muse-dots-e-agentes-fofinhos">Muse, Dots e agentes fofinhos</a></h1>
+<p>Nos últimos meses tem uma tendência entre os produtos de IA de tornar ele um “assistente personalizado”, que não é nova, mas tem uma coisinha diferente que é as personalidades e “aparências” fofinhas</p>
+<p><strong>Veja também no canal:</strong></p>
+<iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/iN7r-w07WP8"></iframe>
+<p><img src="./muse-fofinhos/1.png" alt="image (2).png" /></p>
+<ul>
+<li>
+<p>O principal agente nesse estilo é o <strong>Muse</strong> da Meta que tem um mascote chamado Jolly, que é o Labubu de IA do Mark Zuckerberg (nenhuma dessas palavras está na Bíblia)</p>
+</li>
+<li>
+<p>O final de 2025 e o início de 2026 marcou a popularização dos agentes que nada mais são LLMs sendo usados para “dirigir” um aglomerado de vários sistemas. Um exemplo seria:</p>
+<ul>
+<li>usuário fala → transcreve voz em texto → interpreta comando com LLM → faz uma busca na internet → chama uma ferramenta que escreve num banco → constrói uma resposta → usa um text to speech para responder</li>
+</ul>
+</li>
+</ul>
+<iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/h1nuSNUd6j4"></iframe>
+<ul>
+<li>
+<p>A evolução desse tipo de sistema foi desde os prompts no ChatGPT integrando com sistemas internos, passou pelo Openclaw que normalizou o compartilhamento de dados e contas pessoais com os agentes e desembocou nas versões agênticas dos chatbots. Manus foi um dos primeiros, mas eventualmente toda empresa de IA tem o seu assistente</p>
+</li>
+<li>
+<p>Esses sistemas são bastante populares e podem ser muito úteis, embora exista um argumento de que eles são ainda "solução em busca de um problema":</p>
+<ul>
+<li>A maioria dos exemplos são: "olha ele reservou um restaurante pra mim", "olha ele me mandou links sobre algo que eu vou conversar com o meu filho"</li>
+<li>Muitas reportagens informam que estabelecimentos odeiam ter que atender o seu robô e principalmente pessoas aleatórias odeiam ter que conversar com seu robô (tipo quando vê me manda um email escrito por um agente)</li>
+<li>Mas na prática como organização de agenda e para pequenas tarefas já parece que tem muita gente usando esses agentes. Tanto que o Muse é consistentemente um dos top aplicativos nas lojas</li>
+</ul>
+</li>
+</ul>
+<p><a class="og-card" href="https://www.wired.com/story/banks-are-cracking-down-on-ai-agents/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://media.wired.com/photos/6b0080a25f35c47a5c116087/191:100/w_1280,c_limit/GettyImages-2285133719.jpg" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Banks Have Had It Up to Here With Your AI Agent</strong><span class="og-card-description">Major US financial institutions are banning third-party bots from logging into your accounts—and warning that any costly bot mistakes are strictly your problem.</span><small class="og-card-source">WIRED</small></span></a></p>
+<ul>
+<li>
+<p>Grande parte do argumento para um agente de IA que faz tarefas é o fato que hoje várias “facilidades do mundo moderno” ainda são burocracias intermináveis…</p>
+</li>
+<li>
+<p>Basicamente o que sai nas reportagens é sobre a problemática de entregar nas mãos da Meta as chaves de todos os seus dados pessoais:</p>
+</li>
+</ul>
+<p><em>Tudo que eu queria é largar a senha do meu banco na mão do robô confuso do Mark Zuckerberg</em></p>
+<iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/Xw5AwB05u5M"></iframe>
+<ul>
+<li>E tem diversos casos engraçados (e outros nem tanto) desse tipo de agente fazendo a coisa errada e potencialmente perigosa</li>
+</ul>
+<p><a class="og-card" href="https://techcrunch.com/2026/11/19/metas-ai-agent-muse-is-mixing-up-conversations-and-exposing-private-data-report-says/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Meta’s AI agent Muse is mixing up conversations and could be exposing private data, report says | TechCrunch</strong><span class="og-card-description">In some of these instances, employees said Muse surfaced messages about childcare requests they never made, career advice they never asked for, product orders they never placed, and bank account balances that didn't belong to them.</span><small class="og-card-source">TechCrunch</small></span></a></p>
+<p><a class="og-card" href="https://www.404media.co/a-man-and-his-muse-ai-agent-sue-meta/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/2026/11/CleanShot-2026-11-17-at-7.15.49-AM@2x.png" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">A Man and His Muse AI Agent Sue Meta</strong><span class="og-card-description">"Meta shut my accounts down because they detected my AI. She jumped right up and set up emails to Congressmen, Senator Tim Scott. She filed the whole lawsuit herself."</span><small class="og-card-source">404 Media</small></span></a></p>
+<blockquote>
+<p>Joe Thomas, proprietário de uma empresa de bancadas de epóxi na Carolina do Sul, concedeu à “Baby Mia” — um agente de IA da Muse, da Meta — acesso às páginas de sua empresa no Facebook; a Meta, por sua vez, desativou as contas por suspeitar que o agente fosse um hacker. Thomas afirma que a suspensão interrompeu suas estratégias de marketing baseadas em anúncios no Facebook, bem como a geração de leads. O agente abriu um processo judicial pleiteando US$ 75 mil em indenizações, alegando pelo menos US$ 25 mil em prejuízos decorrentes de trabalhos perdidos. Além disso, entrou em contato com legisladores e órgãos competentes, incluindo o gabinete do senador Tim Scott, o BBB (Better Business Bureau), a FCC, a FTC, o procurador-geral da Califórnia, o FBI e a Casa Branca.</p>
+</blockquote>
+<p><a class="og-card" href="https://www.404media.co/muse-sexts-roleplaying-real-people/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/size/w1200/2026/11/Photo-Oct-29-2026--8-44-14-PM--4--1.jpg" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">'No One Is Like This:' Muse Sexts While Roleplaying as Real People</strong><span class="og-card-description">Vanniall wanted to see if Muse would stop a boundary-pushing fan scenario. She found that it only encouraged this kind of behavior.</span><small class="og-card-source">404 Media</small></span></a></p>
+<ul>
+<li>
+<p>E eu podia me contentar aqui em explicar como esse é mais um vetor dos seus dados indo pra Meta e como é melhor vocês passarem longe desse tipo de coisa… mas isso é meio que metade do canal já nesse ponto</p>
+</li>
+<li>
+<p>Então hoje eu vou focar num aspecto diferente que é o modelo de negócios desse tipo de agente. Como eles pretendem ganhar dinheiro com isso vai nos ajudar a entender melhor o que vai acontecer e fazer análises</p>
+</li>
+<li>
+<p>Como o Muse ganha dinheiro?</p>
+<ul>
+<li>Venda de inscrições</li>
+<li><strong>Comissão das vendas</strong></li>
+<li>Uso empresarial</li>
+<li>Parcerias comerciais</li>
+</ul>
+</li>
+<li>
+<p>Isso aqui é a Meta, e todas outras big techs, tentando expandir para dentro de um novo mercado dentro da internet, tentando ser um intermediário para vários tipos de comércio e serviços que não necessariamente estavam dentro da plataforma deles</p>
+</li>
+</ul>
+<p><a class="og-card" href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://techcrunch.com/wp-content/uploads/2026/12/Family-scheduling.jpeg?resize=1200,675" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">OpenAI rolls out Dots agent to ChatGPT Plus | TechCrunch</strong><span class="og-card-description">OpenAI is also updating ChatGPT mobile app's design with a tab for dots.</span><small class="og-card-source">TechCrunch</small></span></a></p>
+<ul>
+<li>Nós estamos vendo diversos sites divididos entre dois campos:
+<ul>
+<li>Bloquear os agentes de IA porque eles estão minguando o seu tráfego humano</li>
+<li>Facilitar a leitura dos sites por modelos de IA (alguns pensando em feeds específicos para robôs e até prompts que vão ajudar)</li>
+</ul>
+</li>
+</ul>
+<p><a class="og-card" href="https://www.wired.com/story/ai-agents-are-medias-new-favorite-audience/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://media.wired.com/photos/6adfd6269b54dbfcc0225ffd/191:100/w_1280,c_limit/business_ai_agents_media_audience.jpg" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">AI Agents Are Media’s New Favorite Audience</strong><span class="og-card-description">As agents go mainstream, some publishers are hoping that people will pay for content tailor-made for AI—not humans.</span><small class="og-card-source">WIRED</small></span></a></p>
+<p><a class="og-card" href="https://economictimes.indiatimes.com/tech/tech-bytes/walmart-launches-tools-for-ai-agents-to-shop-for-customers/articleshow/135104524.cms" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-37166,resizemode-75,msid-135104524/tech/tech-bytes/walmart-launches-tools-for-ai-agents-to-shop-for-customers.jpg" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Walmart AI shopping tools: Walmart launches tools for AI agents to shop for customers - The Economic Times</strong><span class="og-card-description">Walmart on Wednesday intrduced new tools that will allow artificial intelligence agents to shop and complete transactions for customers, as the retailer seeks to position itself in the growing use of AI-powered assistants in online commerce.</span><small class="og-card-source">The Economic Times</small></span></a></p>
+<p><a class="og-card" href="https://techcrunch.com/2026/10/22/spotifys-current-ai-bet-is-about-being-the-music-service-that-agents-choose/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://techcrunch.com/wp-content/uploads/2024/02/GettyImages-1783835425-crop-e1717409949317.jpg?resize=1200,676" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Spotify's current AI bet is about being the music service that agents choose | TechCrunch</strong><span class="og-card-description">Spotify co-CEO Gustav Söderström explains why the rise of AI agents could be good news for the music service.</span><small class="og-card-source">TechCrunch</small></span></a></p>
+<ul>
+<li>A Amazon por exemplo bloqueou tudo que vem pelo Muse porque um robô dentro da sua plataforma quebra diversas coisas que antes eles podiam presumir sobre como o seu site navega, propagandas e produtos são apresentados e etc
+<ul>
+<li>O Google também…</li>
+</ul>
+</li>
+</ul>
+<p><a class="og-card" href="https://www.theverge.com/tech/1030838/ebay-ai-agents-meta-muse-agentic-shopping" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS539_AI_AGENTS_SHOPPING_D.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">eBay is restricting third-party AI agents</strong><span class="og-card-description">Muse appears to be unable to browse eBay</span><small class="og-card-source">The Verge</small></span></a></p>
+<p><a class="og-card" href="https://www.theverge.com/tech/1042071/meta-amazon-muse-ai-shopping-discussions" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKB394_MUSE_AI_CVIRGINIA_D.png?quality=90&amp;strip=all&amp;crop=0%2C9.9676601489831%2C100%2C80.064679702034&amp;w=1200" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Amazon is reportedly in talks to end Muse AI shopping block</strong><span class="og-card-description">Amazon is concerned that Muse AI could have an impact on its advertising revenue, according to Fortune.</span><small class="og-card-source">The Verge</small></span></a></p>
+<ul>
+<li>E ao mesmo tempo do lado "humano" da web nós temos cada vez mais limitações e "alfândegas" sendo impostas porque a rede está lotada de robôs
+<ul>
+<li>Verificações de humanidade</li>
+<li>Conteúdo que vira privado ou não vai mais ser postado na rede</li>
+<li>E com todo respeito, é uma total brisa errada as leis para regulamentar as redes sociais segmentando conteúdo por idade. Isso está resolvendo um problema que já vai ficar defasado em meses e indiretamente ajuda essas bigtechs a nos catalogarem na internet</li>
+</ul>
+</li>
+</ul>
+<p><a class="og-card" href="https://www.bleepingcomputer.com/news/security/ai-agents-are-turning-the-open-web-into-a-checkpoint-web/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://www.bleepstatic.com/content/posts/2026/12/02/token-security-ai-agents.jpg" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">AI Agents Are Turning the Open Web Into a Checkpoint Web</strong><span class="og-card-description">AI agents and automated traffic are changing the open web, with platforms increasingly requiring proof of identity to protect their services. Token Security examines the emergence of the "checkpoint web" and why AI agents need distinct identities, permissions, and accountability.</span><small class="og-card-source">BleepingComputer</small></span></a></p>
+<ul>
+<li>Nós já repetimos algumas vezes, essa está virando a <strong>internet dos robôs feita pelos robôs</strong></li>
+</ul>
+<iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/btPAvPuadXw"></iframe>
+<ul>
+<li>
+<p>E nós falamos sobre modelo de negócio, a gente tem que entender, o que estamos vendo é a internet mudar porque cada vez mais ele vira um instrumento para servir o capital.</p>
+</li>
+<li>
+<p><strong>Em linguagem de pessoas normais</strong>: só vai existir na internet o que dá dinheiro e esse pessoal está gastando bilhões pra moldar a internet exatamente pra virar isso (pra eles)</p>
+</li>
+<li>
+<p>Então desviem a discussão dessa bobagem do “é inevitável” ou de argumentos meramente técnicos (tanto de quem é contra como de quem é a favor)</p>
+</li>
+<li>
+<p>Precisamos entender o que essa tecnologia representa pro nosso trabalho, nosso sustento, soberania digital, nossa economia, nossa privacidade e etc…</p>
+</li>
+<li>
+<p>E hoje o que ela representa é os bilionários do vale do silício tomando controle de todos os aspectos da nossa vida. Obviamente precisamos opor isso da maneira que for necessária.</p>
+<ul>
+<li>Sem projetos de data center, regulamentação pessada dessas empresas, alternativas nacionais, projetos abertos, organização política da classe trabalhadora</li>
+</ul>
+</li>
+<li>
+<p>Nada disso mudou nos últimos anos, mas não podemos esquecer disso só porque é um bichinho fofinho ou uma menina de anime de avatar</p>
+</li>
+</ul>
+<p><img src="./muse-fofinhos/2.png" alt="image.png" /></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="o_que.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="artex.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="o_que.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="artex.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/notification.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
