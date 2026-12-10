@@ -1,6 +1,7 @@
 # Tecnologia e Classe
 
 - [O que é Tecnologia e Classe?](./o_que.md)
+- [Muse, Dots e agentes fofinhos](muse-fofinhos.md)
 - [Artex para invasão virou passeio](artex.md)
 - [Como usar Sunshine/Moonlight](sunshine-moonlight.md)
 - [É o fim da criptografia NÃO…](criptografia.md)
