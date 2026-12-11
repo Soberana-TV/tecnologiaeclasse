@@ -201,6 +201,226 @@
 <li><a href="https://bsky.app/profile/tecnologiaeclasse.com.br">Bluesky</a></li>
 <li><a href="https://www.threads.net/@tecnologiaeclasse">Threads</a></li>
 </ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="princípios-básicos-do-linux-pt-2---usuários-permissões-sudo-e-root"><a class="header" href="#princípios-básicos-do-linux-pt-2---usuários-permissões-sudo-e-root">Princípios Básicos do Linux pt. 2 - usuários, permissões, sudo e root</a></h1>
+<p>Hoje nós vamos falar sobre o conceito de usuários no Linux e como isso interage com as permissões para fazer diferentes ações no sistema: usuários, seus arquivos, grupos, permissões e o famoso root</p>
+<p><strong>Veja também em:</strong></p>
+<iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/tjH1AjUUBWs"></iframe>
+<h3 id="o-conceito-de-usuário"><a class="header" href="#o-conceito-de-usuário">O conceito de “usuário”</a></h3>
+<ul>
+<li>
+<p>Separação por usuários é um conceito muito básico e que todos outros sistemas operacionais modernos também tem, embora ele esteja muitas vezes escondido ou simplificado para os “usuários”</p>
+<ul>
+<li>Ué? Perceberam que tem usuário no Linux e você na frente do computador também se chama usuário?</li>
+<li>Muitas vezes a gente vai usar alguns conceitos casualmente com múltiplos sentidos e vocês tem que ficar espertos. Tipo “servidor” também</li>
+<li>“Piada sobre apenas 2 indústrias chamarem os clientes de usuários”</li>
+</ul>
+</li>
+<li>
+<p>Lembram que eu falei do sistema operacional no ajuda com a concorrência dos recursos entre diferentes processos? A primeira coisa que a gente tem que entender é que o Linux, como todos sistemas modernos é <em>multiusuário</em> também</p>
+</li>
+<li>
+<p>Em pleno 2026 esse problema parece trivial, mas era uma grande coisa há uns 30 anos quando a gente precisava dividir o único mainframe da empresa/faculdade, fazia hospedagem de sites compartilhada em um servidor  e etc…</p>
+</li>
+<li>
+<p>Hoje nós temos dispositivos Linux baratos rodando ao nosso redor, contratamos servidores VPS onde somos os únicos usuários (por que estamos dentro de uma máquina virtual) ou estamos acostumados com sistemas Android que escondem isso completamente</p>
+</li>
+<li>
+<p>De qualquer forma um sistema Linux pode ter diversas contas de usuários e cada um tem dados de contato, seus arquivos, suas permissões, seus processos e eles podem compartilhar o mesmo computador:</p>
+<ul>
+<li>Quem chegou a usar aqueles sistemas de hosting compartilhado rodando cPanel? Funcionava assim!</li>
+</ul>
+</li>
+<li>
+<p>Cada usuário tem um diretório 'casa' que é a base dos seus arquivos:</p>
+<ul>
+<li>/home/NOMEDEUSUARIO por padrão e quando usando um terminal está na variável $HOME</li>
+<li>o caractere '~' no terminal é um atalho para $HOME, portanto <code>ls ~</code> lista os arquivos da sua home e <code>cd ~/code</code> te leva para a pasta <code>code</code> na sua home</li>
+</ul>
+</li>
+<li>
+<p>Lembrem da estrutura de arquivos que falamos no primeiro vídeo: var, usr, bin, etc são para arquivos de todo mundo.</p>
+<ul>
+<li>Já o usuário 'jorge' vai ter arquivos e configurações específicas em /home/jorge e o usuário 'lucas' vai ter em /home/lucas</li>
+<li>Por exemplo tem os dotfiles, arquivos escondidos*, que geralmente guardam configurações e vocês vão encontrar eles na home</li>
+<li>O padrão mais antigo era algo como <code>~/.nome</code> como em <code>~/.ssh</code></li>
+<li>O padrão mais moderno é <code>~/.config/vlc</code></li>
+</ul>
+</li>
+</ul>
+<p>*: dotfiles são uma convenção que é seguida por programas de terminal e interface gráfica, não existe um conceito 'oficial' e arquivo escondido no Linux. Muitas coisas são apenas convenções e isso quer dizer que as vezes alguns programas vão quebrar elas.</p>
+<ul>
+<li>
+<p>A lista de usuários do sistema está no arquivo <code>/etc/passwd</code> e nos tempos antigos as senhas (com um hash) também. Hoje tem outros arquivos como o <code>/etc/shadow</code>, o <code>/etc/group</code> e o <code>/etc/gshadow</code> que não iremos entrar em detalhe aqui</p>
+</li>
+<li>
+<p>Se você olharem a lista de usuários vão perceber que existem vários deles que são dedicados apenas para um tipo de atividade ou para um processo específico tipo o <code>www-data</code> que mexe nos arquivos de servidores web.</p>
+</li>
+</ul>
+<h3 id="processos-do-usuário"><a class="header" href="#processos-do-usuário">Processos do usuário</a></h3>
+<ul>
+<li>Primeiro ensinar a rodar um programa:</li>
+</ul>
+<pre><code>$ curl leninx.lan:11434
+Ollama is running
+
+$ watch -n 30 curl leninx.lan:11434
+Every 30,0s: curl leninx.lan:11434
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 100    17  100    17    0     0   5851      0 --:--:-- --:--:-- --:--:--  8500
+Ollama is running
+</code></pre>
+<ul>
+<li>Em outro terminal:</li>
+</ul>
+<pre><code>$ ps au
+lucas       4542  0.0  0.0 162444  6224 tty2     Ssl+ 08:37   0:00 /usr/libexec/gdm-x-session --run-script env GNOME_SHELL_SESSION_MODE=zorin /usr/bin/gnome-session --session=zorin
+lucas       4544  0.4  0.3 25441268 94664 tty2   Sl+  08:37   0:03 /usr/lib/xorg/Xorg vt2 -displayfd 3 -auth /run/user/1000/gdm/Xauthority -nolisten tcp -background none -noreset -keeptty -novtswitch -verbose 3
+lucas       4556  0.0  0.0 223060 16068 tty2     Sl+  08:37   0:00 /usr/libexec/gnome-session-binary --session=zorin
+lucas      10929  0.0  0.0  15244  9556 pts/0    Ss   08:39   0:00 bash
+lucas      11878  0.0  0.0   9912  4032 pts/0    S+   08:49   0:00 watch -n 30 curl leninx.lan:11434
+lucas      11914  0.0  0.0  15244  9420 pts/1    Ss   08:50   0:00 bash
+lucas      12142  0.0  0.0  12676  3520 pts/1    R+   08:51   0:00 ps au
+
+$ ps aux # deem uma olhada nessa lista
+</code></pre>
+<ul>
+<li>
+<p>Dica bônus: use <code>man</code> e <code>info</code> para consultar instruções sobre como usar um programa</p>
+</li>
+<li>
+<p>Dica bônus 2: prestem atenção no <code>$</code> ou <code>#</code> no início de uma sessão de terminal. Isso indica se é um usuário normal ou <code>root</code> . As vezes isso vai estar em tutoriais também, mas cuidado pra não confundir com o <code>#</code> usado como comentário</p>
+</li>
+</ul>
+<h3 id="permissões-sobre-os-arquivos"><a class="header" href="#permissões-sobre-os-arquivos">Permissões sobre os arquivos</a></h3>
+<ul>
+<li>Quando vocês rodam o comando <code>ls -l</code> para ver informações extras sobre o arquivo já podem ter notado essa coisa meio confusa no início do nome:</li>
+</ul>
+<pre><code>~/thumbs-teclas$ ls -l
+-rw-r--r--    1 lucas lucas  205691 jul 10 11:23 'WhatsApp Image 2026-07-10 at 09.28.23.jpeg'
+-rw-r--r--    1 lucas lucas  332756 set 14 00:14 'WhatsApp Image 2026-09-13 at 12.32.45.jpeg'
+-rw-r--r--    1 lucas lucas  308898 set 14 00:14 'WhatsApp Image 2026-09-13 at 13.08.56.jpeg'
+-rw-r--r--    1 lucas lucas  217557 set 17 10:53 'WhatsApp Image 2026-09-16 at 23.09.04.jpeg'
+</code></pre>
+<ul>
+<li>Essa é uma representação dos <code>bits</code> de permissões que os sistemas de arquivo no Linux guardam, a estrutura é mais ou menos assim:</li>
+</ul>
+<p><img src="./linux-pt2/1.png" alt="image.png" /></p>
+<p>Retirado de <a href="https://medium.com/@ivangammanpila12/how-to-list-set-and-modify-file-permissions-in-linux-beginners-guide-part-5-24c1966ba64c">https://medium.com/@ivangammanpila12/how-to-list-set-and-modify-file-permissions-in-linux-beginners-guide-part-5-24c1966ba64c</a></p>
+<pre><code>$ ls ~/Apps -al
+-rwxrwxr-x    1 lucas lucas 211054541 out  8 19:53 Feishin-linux-x86_64.AppImage
+-rw-------    1 lucas lucas        78 nov  6  2025 account_stop.json
+-rwxr-xr-x    1 lucas lucas  93323552 out 17 02:36 DuckStation-x64.AppImage
+drwxr-xr-x    1 lucas lucas      4096 out 24 16:49 ePSXe205linux_x64
+</code></pre>
+<ul>
+<li>E agora um arquivo em <code>/usr/bin</code></li>
+</ul>
+<pre><code>$ ls /usr/bin -al | grep ls
+-rwxr-xr-x  1 root root       138216 jan 23  2026  ls
+</code></pre>
+<ul>
+<li>
+<p>O conjunto desses bits e os grupos ao qual o usuário faz parte dão a permissão final de leitura, escrita e execução de um arquivo</p>
+</li>
+<li>
+<p>Os comandos <code>chmod</code>, <code>chown</code> e <code>chgrp</code> são usados para modificar as permissões, o usuário e o grupo de um respectivo arquivo</p>
+</li>
+<li>
+<p>Por exemplo o <code>chmod</code> geralmente é usado para permitir a execução de um arquivo que baixamos da internet:</p>
+</li>
+</ul>
+<pre><code> chmod +x Feishin-linux-x86_64.AppImage
+</code></pre>
+<ul>
+<li>Provavelmente se você clicou por uma interface gráfica ele vai dizer algo como “Gostaria de marcar como confiável para execução?” e por trás vai fazer esse comando</li>
+</ul>
+<h3 id="usuário-root-comando-su-e-comando-sudo"><a class="header" href="#usuário-root-comando-su-e-comando-sudo">Usuário root, comando su e comando sudo</a></h3>
+<ul>
+<li>
+<p>O <code>root</code> é um usuário especial do sistema (com o id 0) que não está sujeito às restrições de permissão e propriedade tradicionais</p>
+</li>
+<li>
+<p>Geralmente vamos usar esse usuário para instalar novos softwares, modificar arquivos de configuração, permissões do sistema e criar novos usuários</p>
+</li>
+<li>
+<p>Você até poderia usar a conta <code>root</code> para fazer todas atividades administrativas no sistema, mas a maneira preferencial é usar uma conta específica autorizada a executar operações adminsitrativas… o que isso quer dizer na prática?</p>
+</li>
+<li>
+<p>O comando <code>su</code> permite assumir a identidade de outro usuário e rodar comandos por ele. Por exemplo sem parâmetros ele muda para o root:</p>
+</li>
+</ul>
+<pre><code>$ su -
+</code></pre>
+<ul>
+<li>Assim a gente pode mudar para o usuário lucas:</li>
+</ul>
+<pre><code>su - lucas
+</code></pre>
+<ul>
+<li>
+<p>Lembrando que você precisa entrar a senha do usuário para conseguir rodar esse comando</p>
+</li>
+<li>
+<p>E agora chegou a hora dele, o <code>sudo</code> que você já devem ter visto muito por aí.</p>
+<ul>
+<li>“super user do”</li>
+</ul>
+</li>
+<li>
+<p>Permite rodar apenas um comando no contexto do usuário root:</p>
+</li>
+</ul>
+<pre><code>sudo apt install vlc
+</code></pre>
+<ul>
+<li>
+<p>A autenticação usa a senha <strong>do usuário atual</strong>.</p>
+<ul>
+<li>Permite escalar permissão para root apenas quando precisa</li>
+<li>Usuários precisam estar registrados como “sudoer”</li>
+<li>Todos os usos de sudo ficam loggados no sistema</li>
+</ul>
+</li>
+<li>
+<p>Geralmente essa lista fica em <code>/etc/sudoers</code> mas nas distros baseadas em Debian existe um grupo chamado <code>sudo</code>  onde nós adicionamos os usuários, advinha, que podem usar sudo</p>
+</li>
+<li>
+<p>Eu não vou entrar em mais detalhes por ser um vídeo básico, mas o que isso nos permite é ter um usuário que assume o chapéu de ‘admin’ apenas quando vai fazer uma ação administrativa.</p>
+<ul>
+<li>Ao invés de usar uma conta com poder de <code>root</code> 100% do tempo</li>
+</ul>
+</li>
+</ul>
+<h3 id="boas-práticas-segurança-e-exercícios"><a class="header" href="#boas-práticas-segurança-e-exercícios">Boas práticas, segurança e exercícios</a></h3>
+<ul>
+<li>
+<p>Usar o princípio do menor privilégio para permissões.</p>
+</li>
+<li>
+<p>E portanto sempre evitar coisas como <code>chmod 777</code>, execução indiscriminada de <code>sudo</code> e etc…</p>
+</li>
+<li>
+<p>Aprenda como funciona e como fazer a separação entre dados de usuários e serviços.</p>
+</li>
+<li>
+<p>Quais processos rodam na sua máquina? Quais usuários tem no seu <code>/etc/passwd</code> ?</p>
+</li>
+<li>
+<p>Quais grupos seu usuário faz parte? <code>man groups</code></p>
+</li>
+<li>
+<p>É o fim, ficaram com alguma dúvida? Quais tópicos vocês gostariam de ver?</p>
+</li>
+</ul>
+<h3 id="referências"><a class="header" href="#referências">Referências:</a></h3>
+<ul>
+<li>Guia Linux: <a href="https://guialinux.uniriotec.br/">https://guialinux.uniriotec.br/</a></li>
+<li>Comandos de usuário: <a href="http://www.mtm.ufsc.br/~krukoski/pub/linux/focalinux2/ch-cmdc.htm">http://www.mtm.ufsc.br/~krukoski/pub/linux/focalinux2/ch-cmdc.htm</a></li>
+<li>Permissões: <a href="http://www.mtm.ufsc.br/~krukoski/pub/linux/focalinux2/ch-perm.htm">http://www.mtm.ufsc.br/~krukoski/pub/linux/focalinux2/ch-perm.htm</a></li>
+<li>Guia do Aurelio de Shellscript: <a href="https://aurelio.net/shell/">https://aurelio.net/shell/</a></li>
+</ul>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="muse-dots-e-agentes-fofinhos"><a class="header" href="#muse-dots-e-agentes-fofinhos">Muse, Dots e agentes fofinhos</a></h1>
 <p>Nos últimos meses tem uma tendência entre os produtos de IA de tornar ele um “assistente personalizado”, que não é nova, mas tem uma coisinha diferente que é as personalidades e “aparências” fofinhas</p>
 <p><strong>Veja também no canal:</strong></p>
@@ -964,7 +1184,7 @@ ls /mnt
 <li>Podemos falar sobre usuários, arquivos, permissões, rede, interfaces de programação…</li>
 <li>Fica a pergunta pra vocês sobre o que gostariam</li>
 </ul>
-<h3 id="referências"><a class="header" href="#referências">Referências:</a></h3>
+<h3 id="referências-1"><a class="header" href="#referências-1">Referências:</a></h3>
 <ul>
 <li>Documentário sobre a história do GNU/Linux:</li>
 </ul>
@@ -1089,7 +1309,7 @@ ls /mnt
 </ul>
 </li>
 </ul>
-<h3 id="referências-1"><a class="header" href="#referências-1">Referências:</a></h3>
+<h3 id="referências-2"><a class="header" href="#referências-2">Referências:</a></h3>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/FhVbxweMaWM"></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/jAqT7bZdIbE"></iframe>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="jensen-huang-voltou"><a class="header" href="#jensen-huang-voltou">Jensen Huang voltou</a></h1>
@@ -3881,7 +4101,7 @@ pm2 restart all
 <p>Nossas infraestruturas tecnológicas estão hospedadas em grande parte em servidores dos EUA, mesmo as ditas nuvens soberanas da SERPRO. Vocês sabem o que é o Cloud Act?</p>
 </li>
 </ul>
-<p><a href="https://vermelho.org.br/2025/06/24/cloud-act-quando-a-soberania-digital-vira-refem-dos-estados-unidos/">https://vermelho.org.br/2025/06/24/cloud-act-quando-a-soberania-digital-vira-refem-dos-estados-unidos/</a></p>
+<p><a class="og-card" href="https://vermelho.org.br/2025/06/24/cloud-act-quando-a-soberania-digital-vira-refem-dos-estados-unidos/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://vermelho.org.br/wp-content/uploads/2025/06/problem-us-cloud-Xpert.Digital-169-png.png.webp" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Cloud Act: quando a soberania digital vira refém dos Estados Unidos - Vermelho</strong><span class="og-card-description">Lei dos EUA permite acesso a dados fora do país, ampliando o controle norte-americano sobre informações globais e colocando a soberania digital de outras nações em risco</span><small class="og-card-source">Vermelho</small></span></a></p>
 <blockquote>
 <p>Isso significa que, mesmo que um dado esteja fisicamente armazenado  em um servidor localizado no Brasil, na Alemanha ou na Índia, basta que  ele esteja vinculado a uma dessas empresas para que possa ser acessado  por autoridades dos Estados Unidos mediante uma simples ordem judicial.  Ou seja, a localização física da informação deixa de ser relevante, o  que importa é a nacionalidade da empresa que controla esse dado.</p>
 <p>Além  disso, como as grandes corporações tecnológicas que dominam a internet  global estão majoritariamente sediadas nos EUA, a aplicação do Cloud Act  não é uma exceção: é a regra. A maioria dos dados do mundo, pessoais,  corporativos ou até governamentais, circula por serviços ligados a essas  empresas. Isso confere aos Estados Unidos uma vantagem informacional  inédita, consolidando um novo tipo de poder: o poder de acessar e  controlar dados alheios sob justificativa legal própria.</p>
@@ -5293,7 +5513,7 @@ pm2 restart all
 <p>A gente ficou relativamente isolado dos efeitos no resto do mundo, mas se isso acontecer com os EUA a gente vai sentir.</p>
 </li>
 </ul>
-<h3 id="referências-2"><a class="header" href="#referências-2">Referências</a></h3>
+<h3 id="referências-3"><a class="header" href="#referências-3">Referências</a></h3>
 <p><a class="og-card" href="https://asiatimes.com/2026/07/why-south-korean-stocks-just-crashed/" target="_blank" rel="noopener noreferrer"><img class="og-card-image" src="https://asiatimes.com/wp-content/uploads/2026/07/KOSPI-South-Korea.jpg" alt="" loading="lazy"><span class="og-card-body"><strong class="og-card-title">Why South Korean stocks just crashed - Asia Times</strong><span class="og-card-description">Explaining stock market movements is always a little bit of a fool’s errand; no one really understands why stocks boom or crash on a given day or in a</span><small class="og-card-source">Asia Times</small></span></a></p>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/aFBzmWYxTrI"></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/nJtL9MBVj48"></iframe>
@@ -5702,7 +5922,7 @@ pm2 restart all
 <ul>
 <li>Como expor serviços para a rede externa?</li>
 </ul>
-<h3 id="referências-3"><a class="header" href="#referências-3">Referências</a></h3>
+<h3 id="referências-4"><a class="header" href="#referências-4">Referências</a></h3>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/62Tmt1THacs "></iframe>
 <p><a href="https://docs.netbird.io/">https://docs.netbird.io/</a></p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="a-apple-está-processando-a-openai"><a class="header" href="#a-apple-está-processando-a-openai">A Apple está processando a OpenAI</a></h1>
@@ -6136,7 +6356,7 @@ horizonte temporal e com quais efeitos estruturantes.</p>
 </li>
 </ul>
 <p><img src="./peter_thiel_argentina/luigi.gif" alt="image (3).png" /></p>
-<h3 id="referências-4"><a class="header" href="#referências-4">Referências</a></h3>
+<h3 id="referências-5"><a class="header" href="#referências-5">Referências</a></h3>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/6iLf2h_fo-w "></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/KZsizKGLNpE "></iframe>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="anthropic-destruindo-livros-mensagens-vazadas-anthropic"><a class="header" href="#anthropic-destruindo-livros-mensagens-vazadas-anthropic">Anthropic destruindo livros, mensagens vazadas Anthropic</a></h1>
@@ -8058,7 +8278,7 @@ horizonte temporal e com quais efeitos estruturantes.</p>
 <h4 id="como-estudar-pra-prova"><a class="header" href="#como-estudar-pra-prova">Como estudar pra prova?</a></h4>
 <p>Olhar o anexo 3 do edital, na trilha de interesse, e montar plano de estudo que cubra cada tópico listado. Não tem caminho fácil, mas é altamente enriquecedor.</p>
 <p>Não deixar de conferir o edital completo, disponível em: <a href="https://www.ufsm.br/pro-reitorias/prograd/editais/001-2026-2">https://www.ufsm.br/pro-reitorias/prograd/editais/001-2026-2</a></p>
-<h3 id="referências-5"><a class="header" href="#referências-5">Referências:</a></h3>
+<h3 id="referências-6"><a class="header" href="#referências-6">Referências:</a></h3>
 <ul>
 <li>Os Semicondutores, o Caminho para a Superação da Dependência<br />
 Tecnológica no Setor e o Papel da CEITEC <a href="https://lume.ufrgs.br/handle/10183/271585">https://lume.ufrgs.br/handle/10183/271585</a></li>
@@ -8645,7 +8865,7 @@ portuguese sobre seu pre prompt
 <p>Ideias, críticas e sugestões? Valeu!</p>
 </li>
 </ul>
-<h3 id="referências-6"><a class="header" href="#referências-6">Referências</a></h3>
+<h3 id="referências-7"><a class="header" href="#referências-7">Referências</a></h3>
 <ul>
 <li>Para quem quer um tutorial de instalação num servidor ‘do 0’ e realmente aprender o que cada componente faz. Experimentem esse vídeo</li>
 </ul>
@@ -10995,7 +11215,7 @@ Because LinkedIn knows each user’s real name, employer, and job title, it is n
 <p>Então embora eu não quero saber de instalar essas coisas no meu computador e ache que no geral isso só tende a extremar ainda mais as medidas tomadas pela indústria... eu admiro os hackers e ativistas que mantém a tocha da pirataria acesa. Vocês são foda.</p>
 </li>
 </ul>
-<h3 id="referências-7"><a class="header" href="#referências-7">Referências</a></h3>
+<h3 id="referências-8"><a class="header" href="#referências-8">Referências</a></h3>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/P1ZcUXknL8Y "></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/t_jyCBu0nUA "></iframe>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="demissão-em-massa-na-oracle-30-mil-pessoas"><a class="header" href="#demissão-em-massa-na-oracle-30-mil-pessoas">Demissão em massa na Oracle: 30 mil pessoas</a></h1>
@@ -11688,7 +11908,7 @@ Because LinkedIn knows each user’s real name, employer, and job title, it is n
 <p>Então sim, eu quero o fim do capitalismo e todas big techs e multinacionais são horríveis. Mas eu quero muito o fim da Microsoft.</p>
 </li>
 </ul>
-<h3 id="referências-8"><a class="header" href="#referências-8">Referências</a></h3>
+<h3 id="referências-9"><a class="header" href="#referências-9">Referências</a></h3>
 <ul>
 <li><a href="https://www.propublica.org/article/ftc-investigating-microsoft-antitrust-cloud-computing">ProPublica Investigative Reporting</a></li>
 <li><a href="https://www.wired.com/story/at-age-50-microsoft-is-an-ai-giant-an-open-source-lover-and-bad-as-it-ever-was">WIRED - Microsoft at 50</a></li>
@@ -12796,7 +13016,7 @@ server {
 <ul>
 <li>Mas é isso pessoal, agora que eu mostrei o meu homelab a gente deixa aberto pra dúvidas aqui nos comentários e eu peço pra vocês me dizerem como estão construindo os seus. tmj</li>
 </ul>
-<h3 id="referências-9"><a class="header" href="#referências-9">Referências</a></h3>
+<h3 id="referências-10"><a class="header" href="#referências-10">Referências</a></h3>
 <p>Comandos Linux: <a href="https://aurelio.net/shell/">https://aurelio.net/shell/</a></p>
 <p>Chaves SSH: <a href="https://docs.github.com/pt/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">https://docs.github.com/pt/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent</a></p>
 <p>Guias de Homelab:</p>
@@ -13996,7 +14216,7 @@ No campo jurídico e regulatório, observamos abordagens notavelmente divergente
 <li>O interesse nesse tipo de solução e as contribuições e financiamento pra essas plataformas vão explodir agora.</li>
 <li>Pra quem sempre fala de contribuir e procura projetos para trabalhar junto com uma comunidade isso aqui é uma boa pedida.</li>
 </ul>
-<h3 id="referências-10"><a class="header" href="#referências-10">Referências</a></h3>
+<h3 id="referências-11"><a class="header" href="#referências-11">Referências</a></h3>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/t1cxYtrz26M"></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/WeUPVaNR2vw"></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/qhxsE8dvbs4"></iframe>
@@ -14364,7 +14584,7 @@ No campo jurídico e regulatório, observamos abordagens notavelmente divergente
 <li>Hardware deles, empresas deles</li>
 </ul>
 <p><img src="./bolha_ia3/2.png" alt="2.png" /></p>
-<h3 id="referências-11"><a class="header" href="#referências-11">Referências</a></h3>
+<h3 id="referências-12"><a class="header" href="#referências-12">Referências</a></h3>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/ITxy2K-fhDU "></iframe>
 <p><a href="https://economictimes.indiatimes.com/tech/artificial-intelligence/rough-ride-for-ai-stocks-in-2026/articleshow/128035364.cms">https://economictimes.indiatimes.com/tech/artificial-intelligence/rough-ride-for-ai-stocks-in-2026/articleshow/128035364.cms</a></p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="o-pessoal-de-ti-na-ilha"><a class="header" href="#o-pessoal-de-ti-na-ilha">O pessoal de TI na Ilha</a></h1>
@@ -14508,7 +14728,7 @@ No campo jurídico e regulatório, observamos abordagens notavelmente divergente
 <li>O Departamento de Justiça dos EUA achou uma foto do Epstein de bombeta comunista.</li>
 </ul>
 <p><a href="https://archive.is/20260203123340/https://oglobo.globo.com/mundo/noticia/2026/02/03/epstein-minimizou-crimes-sexuais-e-rejeitou-rotulo-de-diabo-em-entrevista-divulgada-pelo-governo-dos-eua.ghtml">https://archive.is/20260203123340/https://oglobo.globo.com/mundo/noticia/2026/02/03/epstein-minimizou-crimes-sexuais-e-rejeitou-rotulo-de-diabo-em-entrevista-divulgada-pelo-governo-dos-eua.ghtml</a></p>
-<h3 id="referências-12"><a class="header" href="#referências-12">Referências</a></h3>
+<h3 id="referências-13"><a class="header" href="#referências-13">Referências</a></h3>
 <p><a href="https://g1.globo.com/mundo/noticia/2026/02/05/quem-sao-os-bilionarios-e-poderosos-citados-nos-arquivos-de-epstein.ghtml">https://g1.globo.com/mundo/noticia/2026/02/05/quem-sao-os-bilionarios-e-poderosos-citados-nos-arquivos-de-epstein.ghtml</a></p>
 <p><a href="https://www.wired.com/story/epstein-files-tech-elites-gates-thiel-musk/">https://www.wired.com/story/epstein-files-tech-elites-gates-thiel-musk/</a></p>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/rpdTnPWFjDo "></iframe>
@@ -14720,7 +14940,7 @@ No campo jurídico e regulatório, observamos abordagens notavelmente divergente
 <p>É questão de dias até surgirem startups e alternativas a essa ferramenta. Algumas potencialmente mais seguras, porém muitas com certeza NÃO</p>
 </li>
 </ul>
-<h3 id="referências-13"><a class="header" href="#referências-13">Referências</a></h3>
+<h3 id="referências-14"><a class="header" href="#referências-14">Referências</a></h3>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/ITaBde9JcQ8 "></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/2PWFj50DcZU "></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/fM5LcS7VeL0 "></iframe>
@@ -15446,7 +15666,7 @@ EXPLOIT RESULTS
 <p>“if you program and want any longevity to your work, make a game. all else recycles, but people rewrite architectures to keep games alive.”<br />
 ― Why The Lucky Stiff</p>
 </blockquote>
-<h3 id="referências-14"><a class="header" href="#referências-14">Referências</a></h3>
+<h3 id="referências-15"><a class="header" href="#referências-15">Referências</a></h3>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/zkDjLWsMg1A "></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/3yDXyW1WERg "></iframe>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="flock-alimenta-vigilância-criminosa-de-trump"><a class="header" href="#flock-alimenta-vigilância-criminosa-de-trump">Flock alimenta vigilância criminosa de Trump</a></h1>
@@ -15617,7 +15837,7 @@ EXPLOIT RESULTS
 </ul>
 <h3 id="consultar-o-endereço-dos-perfis"><a class="header" href="#consultar-o-endereço-dos-perfis">Consultar o endereço dos perfis</a></h3>
 <p><a href="https://okstupid.lol/">https://okstupid.lol/</a></p>
-<h3 id="referências-15"><a class="header" href="#referências-15">Referências</a></h3>
+<h3 id="referências-16"><a class="header" href="#referências-16">Referências</a></h3>
 <p><a href="https://chaos.social/@Back2theroot">https://chaos.social/@Back2theroot</a></p>
 <p><a href="https://cybernews.com/security/investigator-exposes-white-supremacist-sites-users/">https://cybernews.com/security/investigator-exposes-white-supremacist-sites-users/</a></p>
 <p><a href="https://futurism.com/artificial-intelligence/tinder-for-nazis-hacked">https://futurism.com/artificial-intelligence/tinder-for-nazis-hacked</a></p>
@@ -15930,7 +16150,7 @@ EXPLOIT RESULTS
 </ul>
 </li>
 </ul>
-<h3 id="referências-16"><a class="header" href="#referências-16">Referências</a></h3>
+<h3 id="referências-17"><a class="header" href="#referências-17">Referências</a></h3>
 <p><a href="https://abcnews.go.com/US/after-years-speculation-doj-faces-friday-deadline-release/story?id=128461125">https://abcnews.go.com/US/after-years-speculation-doj-faces-friday-deadline-release/story?id=12846112</a></p>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/R7i9KdVTFR4 "></iframe>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="a-merdificação-do-github"><a class="header" href="#a-merdificação-do-github">A merdificação do Github</a></h1>
@@ -16244,7 +16464,7 @@ EXPLOIT RESULTS
 <p>Em resumo: eu não estou descrevendo nada novo aqui, mas existe uma maneira nova de financeirizar tudo e 'democratizar' o endividamente da classe trabalhadora e nós podemos estudar e prever isso olhando para os jogos online, jogos mobile e economia dos EUA onde diversas dessas inovações satânicas chegam primeiro.</p>
 </li>
 </ul>
-<h3 id="referências-17"><a class="header" href="#referências-17">Referências</a></h3>
+<h3 id="referências-18"><a class="header" href="#referências-18">Referências</a></h3>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/9Ii1ROzeSwU "></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/Gq3v-Y6cvLI "></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/julHFXsKsdQ "></iframe>
@@ -17085,7 +17305,7 @@ EXPLOIT RESULTS
 <li>Vamos continuar acompanhando os trabalhadores e contando as suas histórias e torcer para que as negociações com o sindicato de lá deem resultado.</li>
 <li>Sempre fiquem do lado dos trabalhadores</li>
 </ul>
-<h3 id="referências-18"><a class="header" href="#referências-18">Referências</a></h3>
+<h3 id="referências-19"><a class="header" href="#referências-19">Referências</a></h3>
 <p><a href="https://archive.is/t9zH3">https://archive.is/t9zH3</a></p>
 <p><a href="https://kotaku.com/inside-rockstar-games-culture-of-crunch-1829936466">https://kotaku.com/inside-rockstar-games-culture-of-crunch-1829936466</a></p>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/c9nOwjeznjI "></iframe>
@@ -17301,7 +17521,7 @@ Para chamar a atenção para as falhas percebidas da empresa, um funcionário co
 <blockquote>
 <p>Com poucos dias de diferença, as duas superpotências mundiais em inteligência artificial (IA) revelaram planos concorrentes para o futuro. Os Estados Unidos divulgaram seu abrangente Plano de Ação para IA, que prevê a desregulamentação, a expansão da indústria de semicondutores e pacotes de exportação de IA "completos" para aliados. Dias depois, a China apresentou sua proposta na Conferência Mundial de Inteligência Artificial em Xangai: um órgão global de governança de IA aberto ao Sul Global, um incentivo à colaboração em código aberto e uma crítica sutil à ideia de que a IA esteja se tornando "um jogo exclusivo" dominado por poucas nações.</p>
 </blockquote>
-<h3 id="referências-19"><a class="header" href="#referências-19">Referências</a></h3>
+<h3 id="referências-20"><a class="header" href="#referências-20">Referências</a></h3>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/ZP9lqjNa_BQ "></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/s_YfqQ_KHYA "></iframe>
 <h3 id="os-meus-testes"><a class="header" href="#os-meus-testes">Os meus testes...</a></h3>
@@ -17711,7 +17931,7 @@ Para chamar a atenção para as falhas percebidas da empresa, um funcionário co
 <ul>
 <li>Quando a bolha estourar podemos entrar num ciclo mais saudável de hype, mas eu tenho certeza que o capitalismo vai dar um jeito de nos surpreender :)</li>
 </ul>
-<h3 id="referências-20"><a class="header" href="#referências-20">Referências</a></h3>
+<h3 id="referências-21"><a class="header" href="#referências-21">Referências</a></h3>
 <p><a href="https://www.wheresyoured.at/the-case-against-generative-ai/">https://www.wheresyoured.at/the-case-against-generative-ai/</a></p>
 <p><a href="https://www.wheresyoured.at/the-haters-gui/">https://www.wheresyoured.at/the-haters-gui/</a></p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="eu-adoro-o-audacity-ainda-mais-agora"><a class="header" href="#eu-adoro-o-audacity-ainda-mais-agora">Eu adoro o Audacity ainda mais agora</a></h1>
@@ -19094,7 +19314,7 @@ Para chamar a atenção para as falhas percebidas da empresa, um funcionário co
 <li>A internet não está quebrada porque você não consegue jogar seu joguinho pornô (facilmente). A internet está quebrada porque o nosso sistema econômico está quebrado e liberdade econômica condiciona liberdade de expressão</li>
 <li>Então, sim gamers nós estamos do mesmo lado, mas é porque eu estou do lado dos trabalhadores.</li>
 </ul>
-<h4 id="referências-21"><a class="header" href="#referências-21">Referências</a></h4>
+<h4 id="referências-22"><a class="header" href="#referências-22">Referências</a></h4>
 <p><a href="https://www.404media.co/steam-itchio-collective-shout-nsfw-games-campaign/?ref=daily-stories-newsletter">https://www.404media.co/steam-itchio-collective-shout-nsfw-games-campaign/?ref=daily-stories-newsletter</a></p>
 <p><a href="https://www.pcguide.com/news/valve-responds-to-payment-processor-controversy-hopes-devs-have-another-game-to-put-on-steam/">https://www.pcguide.com/news/valve-responds-to-payment-processor-controversy-hopes-devs-have-another-game-to-put-on-steam/</a></p>
 <p><a href="https://items.gog.com/freedomtobuy/index.html">https://items.gog.com/freedomtobuy/index.html</a></p>
@@ -19764,7 +19984,7 @@ trás deles.</p>
 <li>Como podemos pensar a legislação dessas ferramentas?Vocês acreditam que haverão empecilhos legais para o uso desses modelos no futuro?</li>
 <li>Por que essas ferramentas vem primariamente dos EUA, China e um pouquinho da Europa?</li>
 </ul>
-<h3 id="referências-22"><a class="header" href="#referências-22">Referências</a></h3>
+<h3 id="referências-23"><a class="header" href="#referências-23">Referências</a></h3>
 <p><a href="https://www.3blue1brown.com/topics/neural-networks">https://www.3blue1brown.com/topics/neural-networks</a></p>
 <p><a href="https://ainowinstitute.org/publications/ai-generated-business#h-from-safe-ai-to-agi-nbsp-and-the-hype-led-business-model-genesis">https://ainowinstitute.org/publications/ai-generated-business#h-from-safe-ai-to-agi-nbsp-and-the-hype-led-business-model-genesis</a></p>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/BQTXv5jm6s4 "></iframe>
@@ -19974,7 +20194,7 @@ não remoção de conteúdo</li>
 <p>Seria esse um caminho para uma coalisão maior adotar a luta por uma boa PL como a 2630/2023 ou a direita vai continuar usando o STF como bode expiatório?</p>
 </li>
 </ul>
-<h4 id="referências-23"><a class="header" href="#referências-23">Referências:</a></h4>
+<h4 id="referências-24"><a class="header" href="#referências-24">Referências:</a></h4>
 <p><a href="https://irisbh.com.br/wp-content/uploads/2024/12/IRIS-Nota-Tecnica-sobre-o-julgamento-art.-19-STF.pdf">https://irisbh.com.br/wp-content/uploads/2024/12/IRIS-Nota-Tecnica-sobre-o-julgamento-art.-19-STF.pdf</a></p>
 <p><a href="https://direitosnarede.org.br/2024/11/14/nota-sobre-constitucionalidade-do-art-19-do-mci/">https://direitosnarede.org.br/2024/11/14/nota-sobre-constitucionalidade-do-art-19-do-mci/</a></p>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/BbBgSN449Rg "></iframe>
@@ -21258,7 +21478,7 @@ Eu vou fazer um software que resolve X problema!</p>
 </ul>
 </li>
 </ul>
-<h5 id="referências-24"><a class="header" href="#referências-24">Referências:</a></h5>
+<h5 id="referências-25"><a class="header" href="#referências-25">Referências:</a></h5>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/LwGErMSYIAU"></iframe>
 <ul>
 <li>Como o governo britânico propôs quebrar a criptografia do WhatsApp: <a href="https://www.lawfaremedia.org/article/principles-more-informed-exceptional-access-debate">https://www.lawfaremedia.org/article/principles-more-informed-exceptional-access-debate</a></li>
@@ -21425,7 +21645,7 @@ Eu vou fazer um software que resolve X problema!</p>
 </code></pre>
 </li>
 </ul>
-<h4 id="referências-25"><a class="header" href="#referências-25">Referências</a></h4>
+<h4 id="referências-26"><a class="header" href="#referências-26">Referências</a></h4>
 <ul>
 <li>
 <p>Projeto no Github: <a href="https://github.com/rust-lang/rustlings/">https://github.com/rust-lang/rustlings/</a></p>
@@ -21504,7 +21724,7 @@ Eu vou fazer um software que resolve X problema!</p>
 <li>Como manter um projeto aberto e compromissado com internet livre, sem dinheiro, sem política e sem contradições?</li>
 </ul>
 <p><img src="./mozilla_firefox/image.png" alt="image.png" /></p>
-<h4 id="referências-26"><a class="header" href="#referências-26">Referências</a></h4>
+<h4 id="referências-27"><a class="header" href="#referências-27">Referências</a></h4>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/aw-XYrMFb0A"></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/pygWS1ihtF8"></iframe>
 <iframe class="mdbook-embed-youtube" width="560" height="315" src="https://www.youtube.com/embed/Rc96ISKh2OM"></iframe>
@@ -21595,7 +21815,7 @@ Eu vou fazer um software que resolve X problema!</p>
 <li>Quem acha que isso tem a ver com a comunidade Rust exclusivamente claramente chegou no software aberto e livre ontém</li>
 <li>Não abdiquem dos seus cargos se vocês acreditam nos seus projetos. A luta também é para termos os melhores projetos tecnicamente.</li>
 </ul>
-<h3 id="referências-27"><a class="header" href="#referências-27">Referências</a></h3>
+<h3 id="referências-28"><a class="header" href="#referências-28">Referências</a></h3>
 <p><a href="https://www.phoronix.com/news/Hellwig-DMA-Helpers-Removed">https://www.phoronix.com/news/Hellwig-DMA-Helpers-Removed</a></p>
 <p><a href="https://www.phoronix.com/news/Torvalds-On-Rust-Maintainers">https://www.phoronix.com/news/Torvalds-On-Rust-Maintainers</a></p>
 <p><a href="https://www.phoronix.com/news/Greg-KH-On-New-Rust-Code">https://www.phoronix.com/news/Greg-KH-On-New-Rust-Code</a></p>
@@ -22990,7 +23210,7 @@ received-spf: Fail (protection.outlook.com: domain of hotmail.com does not
 <li>Fique atento a comportamentos estranhos em suas contas e logins / requisições de senhas suspeitas</li>
 <li>Use senhas seguras e diferenciadas. Busque aprender a usar um gerenciador de senhas</li>
 </ul>
-<h4 id="referências-28"><a class="header" href="#referências-28">Referências</a></h4>
+<h4 id="referências-29"><a class="header" href="#referências-29">Referências</a></h4>
 <p><a href="https://www.valimail.com/blog/what-is-spf/">https://www.valimail.com/blog/what-is-spf/</a></p>
 <p><a href="https://malwaretips.com/blogs/have-you-heard-about-pegasus-blackmail-email-scam/">https://malwaretips.com/blogs/have-you-heard-about-pegasus-blackmail-email-scam/</a></p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="melhores-Álbuns-de-2024"><a class="header" href="#melhores-Álbuns-de-2024">Melhores Álbuns de 2024</a></h1>
@@ -25520,7 +25740,7 @@ next_price 4.775, 10 # 96.95025458670177
 <p><a href="https://gizmodo-com.translate.goog/amazon-reportedly-ditches-just-walk-out-grocery-stores-1851381116?_x_tr_sl=en&amp;_x_tr_tl=pt&amp;_x_tr_hl=en&amp;_x_tr_pto=wapp">https://gizmodo-com.translate.goog/amazon-reportedly-ditches-just-walk-out-grocery-stores-1851381116?_x_tr_sl=en&amp;_x_tr_tl=pt&amp;_x_tr_hl=en&amp;_x_tr_pto=wapp</a></p>
 <h3 id="do-ideologia-californiana"><a class="header" href="#do-ideologia-californiana">Do "Ideologia Californiana"</a></h3>
 <p><img src="./04_04_24/ideologia.jpg" alt="ideologia.jpg" /></p>
-<h3 id="referências-29"><a class="header" href="#referências-29">Referências</a></h3>
+<h3 id="referências-30"><a class="header" href="#referências-30">Referências</a></h3>
 <p><a href="https://www.mturk.com/">https://www.mturk.com/</a></p>
 <p><a href="https://pt.wikipedia.org/wiki/O_Turco">https://pt.wikipedia.org/wiki/O_Turco</a></p>
 <p><img src="./04_04_24/800px-Racknitz_-_The_Turk_3.jpg" alt="800px-Racknitz_-_The_Turk_3.jpg" /></p>
@@ -25656,7 +25876,7 @@ next_price 4.775, 10 # 96.95025458670177
 <p>O que achar disso?</p>
 </li>
 </ul>
-<h4 id="referências-30"><a class="header" href="#referências-30">Referências:</a></h4>
+<h4 id="referências-31"><a class="header" href="#referências-31">Referências:</a></h4>
 <p><a href="https://www.keengamer.com/articles/features/opinion-pieces/kernel-level-anti-cheat-and-7-games-or-programs-that-use-it/">https://www.keengamer.com/articles/features/opinion-pieces/kernel-level-anti-cheat-and-7-games-or-programs-that-use-it/</a></p>
 <p><a href="https://www.pcgamer.com/according-to-experts-on-kernel-level-anticheat-two-things-are-abundantly-clear-1-its-not-perfect-and-2-its-not-going-anywhere/">https://www.pcgamer.com/according-to-experts-on-kernel-level-anticheat-two-things-are-abundantly-clear-1-its-not-perfect-and-2-its-not-going-anywhere/</a></p>
 <p><a href="https://levvvel.com/games-with-kernel-level-anti-cheat-software/">https://levvvel.com/games-with-kernel-level-anti-cheat-software/</a></p>
