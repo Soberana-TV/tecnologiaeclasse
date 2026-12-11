@@ -1990,5 +1990,11 @@
       <link>https://teclas.soberana.tv/muse-fofinhos.html</link>
       <pubDate>Thu, 10 Dec 2026 13:14:41 +0000</pubDate>
     </item>
+    <item>
+      <title>Princípios Básicos do Linux pt. 2 - usuários, permissões, sudo e root</title>
+      <description>Hoje nós vamos falar sobre o conceito de usuários no Linux e como isso interage com as permissões para fazer diferentes ações no sistema: usuários, seus arquivos, grupos, permissões e o famoso root</description>
+      <link>https://teclas.soberana.tv/linux-pt2.html</link>
+      <pubDate>Fri, 11 Dec 2026 12:22:48 +0000</pubDate>
+    </item>
   </channel>
 </rss>

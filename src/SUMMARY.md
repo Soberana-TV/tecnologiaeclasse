@@ -1,6 +1,7 @@
 # Tecnologia e Classe
 
 - [O que é Tecnologia e Classe?](./o_que.md)
+- [Princípios Básicos do Linux pt. 2 - usuários, permissões, sudo e root](linux-pt2.md)
 - [Muse, Dots e agentes fofinhos](muse-fofinhos.md)
 - [Artex para invasão virou passeio](artex.md)
 - [Como usar Sunshine/Moonlight](sunshine-moonlight.md)
