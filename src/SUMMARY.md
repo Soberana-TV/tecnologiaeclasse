@@ -1,6 +1,7 @@
 # Tecnologia e Classe
 
 - [O que é Tecnologia e Classe?](./o_que.md)
+- [PL dos Mercados Digitais e o CIDE Digital](cide-digital-mercados-digitais.md)
 - [O que vem acontecendo com o Proton](proton-ia.md)
 - [Big Walk no TGA e o retorno do gamer “apolítico”](big-walk-tga.md)
 - [Princípios Básicos do Linux pt. 2 - usuários, permissões, sudo e root](linux-pt2.md)
