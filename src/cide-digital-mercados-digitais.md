@@ -30,6 +30,15 @@ Hoje vamos falar sobre o “CIDE-Digital” e o PL dos “Mercados Digitais”. 
   - Estabelecer regras para empresas de maior poder econômico que podem influenciar o funcionamento do mercado
   - Não é uma regulamentação igual para todas empresas: foco em plataformas consideradas de **relevância sistêmica**
   - Complementa as funções que estruturam o **Sistema Brasileiro de Defesa da Concorrência** e as competências do **Conselho Administrativo de Defesa Econômica (CADE)**
+  - Faturamento bruto anual global superior a **R$ 50 bilhões**
+  - Faturamento bruto anual no Brasil superior a **R$ 5 bilhões**
+  - Critérios de mercado:
+    - Atuar em mais de um mercado de múltiplos lados, conectando diferentes grupos de usuários.
+    - Ter poder de mercado substancial associado a efeitos de rede.
+    - Possuir integração vertical ou atuar em mercados digitais adjacentes ou complementares, compondo um ecossistema.
+    - Ocupar posição estratégica que gere dependência de terceiros para acessar usuários, dados, infraestrutura ou funcionalidades.
+    - Acessar, controlar ou combinar quantidade significativa de dados pessoais ou comerciais relevantes.
+    - Atuar como controlador de acesso ou funcionamento de um ecossistema digital com produtos, serviços ou ativos complementares.
 
 - PL 6155/2026 ou CIDE-Digital (já está sancionado e virou lei):
   - É uma contribuição que incide sobre receitas de grandes empresas que exploram atividades digitais no Brasil
